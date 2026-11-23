@@ -1,0 +1,245 @@
+:root {
+    --rojo-salsa: #d62828;
+    --amarillo-maiz: #fcbf49;
+    --naranja-trompo: #f77f00;
+    --verde-cilantro: #2b9348;
+    --madera-oscura: #2b1d16;
+    --crema-tortilla: #fdf8ee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--crema-tortilla);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Encabezado y Banner */
+.hero {
+    background: linear-gradient(135deg, var(--madera-oscura), #4a2c1d);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 8px solid var(--amarillo-maiz);
+}
+
+.banner-img {
+    max-width: 100%;
+    width: 650px;
+    border-radius: 15px;
+    border: 4px solid var(--amarillo-maiz);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.banner-img:hover {
+    transform: scale(1.02);
+}
+
+.hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    color: var(--amarillo-maiz);
+    text-shadow: 2px 2px 0px var(--rojo-salsa);
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.titulo-seccion {
+    font-family: 'Fredoka', sans-serif;
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--rojo-salsa);
+}
+
+.subtitulo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Tarjetas de Tacos */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.card-taco {
+    background: white;
+    border-radius: 15px;
+    padding: 25px 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    border-top: 6px solid var(--naranja-trompo);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.card-taco:hover {
+    transform: translateY(-5px);
+}
+
+.badge-precio {
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    background: var(--rojo-salsa);
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card-taco h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--madera-oscura);
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.opciones {
+    margin: 15px 0;
+    background: #fff8eb;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.checkbox-queso {
+    display: block;
+    font-weight: 600;
+    color: var(--naranja-trompo);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.cantidad-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cantidad-control input {
+    width: 65px;
+    padding: 5px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-agregar {
+    width: 100%;
+    padding: 12px;
+    background: var(--amarillo-maiz);
+    color: var(--madera-oscura);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-agregar:hover {
+    background: var(--naranja-trompo);
+    color: white;
+}
+
+/* Caja del Pedido */
+.carrito-box {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border: 3px dashed var(--verde-cilantro);
+}
+
+.carrito-box h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--verde-cilantro);
+    margin-bottom: 15px;
+}
+
+#lista-pedido {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+#lista-pedido li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.total-box {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: right;
+    color: var(--rojo-salsa);
+    margin-bottom: 20px;
+}
+
+.botones-wa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-wa {
+    flex: 1;
+    min-width: 220px;
+    padding: 15px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-wa:hover {
+    background: #1ebe57;
+}
+
+.btn-limpiar {
+    padding: 15px 20px;
+    background: #eee;
+    color: #555;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-limpiar:hover {
+    background: #ddd;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--madera-oscura);
+    color: white;
+    margin-top: 50px;
+}

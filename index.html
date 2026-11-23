@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tacos Pechochos - ¡Los mejores tacos!</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tacos-pechochos.tiiny.site/">
+  <meta property="og:title" content="Tacos Pechochos - ¡Los mejores tacos!">
+  <meta property="og:description" content="Tacos de Bistec ($30), Longaniza ($30), Arrachera ($45) y Chuleta ($30). Pedidos por WhatsApp.">
+  <meta property="og:image" content="https://tacos-pechochos.tiiny.site/portada.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Tacos Pechochos - Se Vende Tacos">
+
+  <link rel="icon" type="image/jpeg" href="portada.jpeg">
+
+  <style>
+    :root {
+      --bg-oscuro: #0d0908;
+      --bg-tarjeta: #19110e;
+      --bg-elevado: #241713;
+      --rojo: #ff2a3c;
+      --rojo-oscuro: #b81120;
+      --amarillo: #ffd000;
+      --naranja: #ff7b00;
+      --verde: #00e676;
+      --wa: #25d366;
+      --texto: #fff9f0;
+      --texto-suave: #d6c3b5;
+      --borde: #3a251e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-oscuro);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 42, 60, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(255, 208, 0, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(255, 123, 0, 0.14), transparent 50%);
+      color: var(--texto);
+      line-height: 1.45;
+      padding: 18px 14px 48px;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .banner-top {
+      background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo), var(--naranja));
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(255, 42, 60, 0.35);
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #1e1310 0%, #120b09 100%);
+      border: 1px solid rgba(255, 208, 0, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 720px;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto 16px;
+      border: 2px solid var(--amarillo);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffd000, #ff7b00, #ff2a3c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--texto-suave);
+      font-size: 0.98rem;
+    }
+
+    .chips-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 208, 0, 0.25);
+      color: var(--amarillo);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .tarjeta {
+      background: linear-gradient(180deg, var(--bg-tarjeta) 0%, #120c0a 100%);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--amarillo);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      border-color: var(--naranja);
+      border-top-color: var(--rojo);
+      box-shadow: 0 16px 32px rgba(255, 42, 60, 0.18);
+    }
+
+    .tarjeta-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tarjeta h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--texto);
+    }
+
+    .precio-badge {
+      background: linear-gradient(135deg, var(--rojo), var(--naranja));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 5px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 42, 60, 0.35);
+      white-space: nowrap;
+    }
+
+    .campo {
+      margin-bottom: 13px;
+    }
+
+    .etiqueta {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--amarillo);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .fila-cantidades {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background-color: var(--bg-elevado);
+      color: var(--texto);
+      border: 1.5px solid #4d3228;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--amarillo);
+      box-shadow: 0 0 0 3px rgba(255, 208, 0, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+      font-family: inherit;
+    }
+
+    .complementos-box {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.12s ease;
+    }
+
+    .check-item:hover {
+      background-color: rgba(255, 208, 0, 0.08);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--amarillo);
+      cursor: pointer;
+    }
+
+    .btn-agregar {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--rojo), var(--naranja));
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 42, 60, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-agregar:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-agregar:active {
+      transform: translateY(1px);
+    }
+
+    .pedido-panel {
+      background: linear-gradient(165deg, #1d120f 0%, #110a08 100%);
+      border: 1.5px solid rgba(255, 208, 0, 0.4);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7);
+    }
+
+    .pedido-titulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pedido-titulo h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--amarillo);
+    }
+
+    #lista-carrito {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .item-carrito {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+    }
+
+    .item-info strong {
+      font-size: 1rem;
+      color: var(--texto);
+    }
+
+    .item-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--amarillo);
+      margin-top: 3px;
+    }
+
+    .btn-quitar {
+      background-color: rgba(255, 42, 60, 0.15);
+      color: #ff8a94;
+      border: 1px solid rgba(255, 42, 60, 0.45);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-quitar:hover {
+      background-color: var(--rojo);
+      color: #ffffff;
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+    }
+
+    .entrega-box {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .entrega-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .entrega-header h3 {
+      font-size: 1.05rem;
+      color: var(--texto);
+      font-weight: 800;
+    }
+
+    .btn-ubicacion {
+      background: linear-gradient(90deg, #00b0ff, #00e5ff);
+      color: #071318;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 176, 255, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-ubicacion:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-ubicacion:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .estado-gps {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+      color: var(--texto-suave);
+    }
+
+    .estado-gps.ok {
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .estado-gps.error {
+      color: #ff7b86;
+      font-weight: 600;
+    }
+
+    .entrega-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .entrega-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .total-barra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 208, 0, 0.1);
+      border: 1px solid rgba(255, 208, 0, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .total-barra span {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+    }
+
+    .total-barra strong {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--amarillo);
+    }
+
+    .botones-wa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .btn-wa {
+      background: linear-gradient(90deg, #1ebe5d, var(--wa));
+      color: #07190e;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.32);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="banner-top">🔥 Calientitos al momento · Servicio a domicilio 🔥</div>
+
+    <header class="hero">
+      <img src="portada.jpeg" alt="Tacos Pechochos - Se Vende Tacos">
+      <h1>Tacos Pechochos</h1>
+      <p>Salsa verde, salsa roja, limón, cebolla y cilantro fresco</p>
+      <div class="chips-info">
+        <span class="chip">🧀 Queso +$5 c/u</span>
+        <span class="chip">🧅 Cebolla · Frijoles · Papas</span>
+        <span class="chip">📍 Envío con ubicación</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="menu-grid">
+        <article class="tarjeta" data-nombre="Tacos de Bistec" data-precio="30">
+          <div>
+            <div class="tarjeta-cabecera">
+              <h3>Tacos de Bistec</h3>
+              <span class="precio-badge">$30</span>
+            </div>
+
+            <div class="campo fila-cantidades">
+              <div>
+                <label class="etiqueta">Cantidad</label>
+                <input type="number" class="inp-cantidad" min="1" value="1">
+              </div>
+              <div>
+                <label class="etiqueta">Con queso (+$5)</label>
+                <input type="number" class="inp-queso-cant" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="etiqueta">Complementos</label>
+              <div class="complementos-box">
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Cebolla">
+                  <span>Cebolla</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Frijoles">
+                  <span>Frijoles</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Papas">
+                  <span>Papas</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-todo">
+                  <span>Todo junto</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-agregar">Agregar al pedido</button>
+        </article>
+
+        <article class="tarjeta" data-nombre="Longaniza" data-precio="30">
+          <div>
+            <div class="tarjeta-cabecera">
+              <h3>Longaniza</h3>
+              <span class="precio-badge">$30</span>
+            </div>
+
+            <div class="campo fila-cantidades">
+              <div>
+                <label class="etiqueta">Cantidad</label>
+                <input type="number" class="inp-cantidad" min="1" value="1">
+              </div>
+              <div>
+                <label class="etiqueta">Con queso (+$5)</label>
+                <input type="number" class="inp-queso-cant" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="etiqueta">Complementos</label>
+              <div class="complementos-box">
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Cebolla">
+                  <span>Cebolla</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Frijoles">
+                  <span>Frijoles</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Papas">
+                  <span>Papas</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-todo">
+                  <span>Todo junto</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-agregar">Agregar al pedido</button>
+        </article>
+
+        <article class="tarjeta" data-nombre="Arrachera" data-precio="45">
+          <div>
+            <div class="tarjeta-cabecera">
+              <h3>Arrachera</h3>
+              <span class="precio-badge">$45</span>
+            </div>
+
+            <div class="campo fila-cantidades">
+              <div>
+                <label class="etiqueta">Cantidad</label>
+                <input type="number" class="inp-cantidad" min="1" value="1">
+              </div>
+              <div>
+                <label class="etiqueta">Con queso (+$5)</label>
+                <input type="number" class="inp-queso-cant" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="etiqueta">Complementos</label>
+              <div class="complementos-box">
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Cebolla">
+                  <span>Cebolla</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Frijoles">
+                  <span>Frijoles</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Papas">
+                  <span>Papas</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-todo">
+                  <span>Todo junto</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-agregar">Agregar al pedido</button>
+        </article>
+
+        <article class="tarjeta" data-nombre="Chuleta" data-precio="30">
+          <div>
+            <div class="tarjeta-cabecera">
+              <h3>Chuleta</h3>
+              <span class="precio-badge">$30</span>
+            </div>
+
+            <div class="campo fila-cantidades">
+              <div>
+                <label class="etiqueta">Cantidad</label>
+                <input type="number" class="inp-cantidad" min="1" value="1">
+              </div>
+              <div>
+                <label class="etiqueta">Con queso (+$5)</label>
+                <input type="number" class="inp-queso-cant" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="etiqueta">Complementos</label>
+              <div class="complementos-box">
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Cebolla">
+                  <span>Cebolla</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Frijoles">
+                  <span>Frijoles</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-comp" value="Papas">
+                  <span>Papas</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="chk-todo">
+                  <span>Todo junto</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-agregar">Agregar al pedido</button>
+        </article>
+      </section>
+
+      <section class="pedido-panel">
+        <div class="pedido-titulo">
+          <h2>🛒 Tu orden</h2>
+        </div>
+
+        <ul id="lista-carrito">
+          <li class="vacio">Todavía no agregas tacos a tu orden.</li>
+        </ul>
+
+        <div class="entrega-box">
+          <div class="entrega-header">
+            <h3>📍 Domicilio y ubicación real</h3>
+            <button type="button" id="btn-ubicacion" class="btn-ubicacion">
+              📍 Obtener mi ubicación actual
+            </button>
+          </div>
+
+          <div class="entrega-grid">
+            <div class="campo" style="margin-bottom: 0;">
+              <label class="etiqueta" for="inp-calle-num">Calle y número *</label>
+              <input type="text" id="inp-calle-num" placeholder="Ej. Calle Principal #25">
+            </div>
+            <div class="campo" style="margin-bottom: 0;">
+              <label class="etiqueta" for="inp-colonia">Colonia *</label>
+              <input type="text" id="inp-colonia" placeholder="Ej. Colonia Centro">
+            </div>
+          </div>
+
+          <div class="campo" style="margin-top: 10px; margin-bottom: 0;">
+            <label class="etiqueta" for="inp-referencias">Referencias / fachada (opcional)</label>
+            <textarea id="inp-referencias" placeholder="Ej. Portón negro, casa de dos pisos, entre calles..."></textarea>
+          </div>
+
+          <div id="estado-gps" class="estado-gps">
+            Puedes escribir tu dirección y/o pulsar "Obtener mi ubicación actual" para mandar el pin de Google Maps.
+          </div>
+        </div>
+
+        <div class="total-barra">
+          <span>Total del pedido:</span>
+          <strong>$<span id="total-carrito">0</span></strong>
+        </div>
+
+        <div class="botones-wa">
+          <button type="button" class="btn-wa" data-telefono="525614292479">
+            💬 Enviar a 56 1429 2479
+          </button>
+          <button type="button" class="btn-wa" data-telefono="525636125710">
+            💬 Enviar a 56 3612 5710
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const carrito = [];
+    let ubicacionActual = null;
+
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalCarrito = document.getElementById("total-carrito");
+    const inpCalleNum = document.getElementById("inp-calle-num");
+    const inpColonia = document.getElementById("inp-colonia");
+    const inpReferencias = document.getElementById("inp-referencias");
+    const btnUbicacion = document.getElementById("btn-ubicacion");
+    const estadoGps = document.getElementById("estado-gps");
+
+    document.querySelectorAll(".tarjeta").forEach(function (tarjeta) {
+      const chkTodo = tarjeta.querySelector(".chk-todo");
+      const comps = tarjeta.querySelectorAll(".chk-comp");
+      const inpCantidad = tarjeta.querySelector(".inp-cantidad");
+      const inpQueso = tarjeta.querySelector(".inp-queso-cant");
+
+      chkTodo.addEventListener("change", function () {
+        comps.forEach(function (c) {
+          c.checked = chkTodo.checked;
+        });
+      });
+
+      comps.forEach(function (c) {
+        c.addEventListener("change", function () {
+          chkTodo.checked = Array.from(comps).every(function (item) {
+            return item.checked;
+          });
+        });
+      });
+
+      inpCantidad.addEventListener("change", function () {
+        const cant = parseInt(inpCantidad.value, 10) || 1;
+        inpQueso.max = cant;
+        if ((parseInt(inpQueso.value, 10) || 0) > cant) {
+          inpQueso.value = cant;
+        }
+      });
+    });
+
+    document.querySelectorAll(".btn-agregar").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        const tarjeta = boton.closest(".tarjeta");
+        const nombreTaco = tarjeta.dataset.nombre;
+        const precioBase = Number(tarjeta.dataset.precio);
+
+        const cantidadInput = tarjeta.querySelector(".inp-cantidad");
+        const quesoInput = tarjeta.querySelector(".inp-queso-cant");
+        const chkTodo = tarjeta.querySelector(".chk-todo");
+        const compsSeleccionados = Array.from(tarjeta.querySelectorAll(".chk-comp:checked")).map(
+          function (c) {
+            return c.value;
+          }
+        );
+
+        const cantidad = parseInt(cantidadInput.value, 10);
+        let cantidadQueso = parseInt(quesoInput.value, 10);
+
+        if (isNaN(cantidad) || cantidad < 1) {
+          alert("Ingresa al menos 1 taco.");
+          return;
+        }
+
+        if (isNaN(cantidadQueso) || cantidadQueso < 0) {
+          cantidadQueso = 0;
+        }
+
+        if (cantidadQueso > cantidad) {
+          alert("La cantidad con queso no puede ser mayor que " + cantidad + ".");
+          quesoInput.value = cantidad;
+          return;
+        }
+
+        const cantidadSinQueso = cantidad - cantidadQueso;
+        const subtotal = (cantidad * precioBase) + (cantidadQueso * 5);
+
+        let resumenQueso = "Sin queso";
+        if (cantidadQueso > 0 && cantidadSinQueso > 0) {
+          resumenQueso = cantidadQueso + " con queso (+$5 c/u) y " + cantidadSinQueso + " sin queso";
+        } else if (cantidadQueso > 0) {
+          resumenQueso = cantidadQueso + " con queso (+$5 c/u)";
+        }
+
+        let textoComplementos = "Sin complementos extra";
+        if (chkTodo.checked) {
+          textoComplementos = "Todo junto (Cebolla, Frijoles y Papas)";
+        } else if (compsSeleccionados.length > 0) {
+          textoComplementos = compsSeleccionados.join(", ");
+        }
+
+        carrito.push({
+          nombreTaco: nombreTaco,
+          cantidad: cantidad,
+          resumenQueso: resumenQueso,
+          complementos: textoComplementos,
+          subtotal: subtotal
+        });
+
+        renderizarCarrito();
+
+        cantidadInput.value = 1;
+        quesoInput.value = 0;
+        quesoInput.max = 1;
+        chkTodo.checked = false;
+        tarjeta.querySelectorAll(".chk-comp").forEach(function (c) {
+          c.checked = false;
+        });
+      });
+    });
+
+    function renderizarCarrito() {
+      listaCarrito.innerHTML = "";
+
+      if (carrito.length === 0) {
+        listaCarrito.innerHTML = '<li class="vacio">Todavía no agregas tacos a tu orden.</li>';
+        totalCarrito.textContent = "0";
+        return;
+      }
+
+      let total = 0;
+
+      carrito.forEach(function (item, indice) {
+        total += item.subtotal;
+
+        const li = document.createElement("li");
+        li.className = "item-carrito";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+        info.innerHTML =
+          "<strong>" + item.cantidad + "x " + item.nombreTaco + " — $" + item.subtotal + "</strong>" +
+          '<span class="item-sub">' + item.resumenQueso + " · " + item.complementos + "</span>";
+
+        const btnQuitar = document.createElement("button");
+        btnQuitar.type = "button";
+        btnQuitar.className = "btn-quitar";
+        btnQuitar.textContent = "Quitar";
+        btnQuitar.addEventListener("click", function () {
+          carrito.splice(indice, 1);
+          renderizarCarrito();
+        });
+
+        li.appendChild(info);
+        li.appendChild(btnQuitar);
+        listaCarrito.appendChild(li);
+      });
+
+      totalCarrito.textContent = total;
+    }
+
+    btnUbicacion.addEventListener("click", function () {
+      if (!navigator.geolocation) {
+        estadoGps.textContent = "Tu navegador no soporta geolocalización. Escribe tu dirección manualmente.";
+        estadoGps.className = "estado-gps error";
+        return;
+      }
+
+      btnUbicacion.disabled = true;
+      btnUbicacion.textContent = "📡 Obteniendo ubicación...";
+      estadoGps.textContent = "Solicitando permiso de ubicación al dispositivo...";
+      estadoGps.className = "estado-gps";
+
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const precision = Math.round(pos.coords.accuracy);
+
+          ubicacionActual = {
+            lat: lat,
+            lng: lng,
+            precision: precision,
+            link: "https://maps.google.com/?q=" + lat + "," + lng
+          };
+
+          btnUbicacion.disabled = false;
+          btnUbicacion.textContent = "✅ Ubicación lista";
+          estadoGps.textContent =
+            "Ubicación detectada (precisión ~" + precision + " m): " + lat + ", " + lng;
+          estadoGps.className = "estado-gps ok";
+        },
+        function (err) {
+          btnUbicacion.disabled = false;
+          btnUbicacion.textContent = "📍 Obtener mi ubicación actual";
+
+          let msg = "No se pudo obtener la ubicación. Escribe tu dirección completa.";
+          if (err.code === err.PERMISSION_DENIED) {
+            msg = "Permiso de ubicación denegado. Actívalo en tu navegador o llena tu dirección.";
+          } else if (err.code === err.POSITION_UNAVAILABLE) {
+            msg = "Ubicación no disponible en este momento.";
+          } else if (err.code === err.TIMEOUT) {
+            msg = "Se agotó el tiempo al buscar ubicación. Intenta de nuevo.";
+          }
+
+          estadoGps.textContent = msg;
+          estadoGps.className = "estado-gps error";
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 0
+        }
+      );
+    });
+
+    document.querySelectorAll(".btn-wa").forEach(function (botonWa) {
+      botonWa.addEventListener("click", function () {
+        if (carrito.length === 0) {
+          alert("Primero agrega al menos un taco a tu pedido.");
+          return;
+        }
+
+        const calleNum = inpCalleNum.value.trim();
+        const colonia = inpColonia.value.trim();
+        const referencias = inpReferencias.value.trim();
+
+        if (!ubicacionActual && (!calleNum || !colonia)) {
+          alert("Escribe tu calle, número y colonia, o pulsa 'Obtener mi ubicación actual'.");
+          if (!calleNum) {
+            inpCalleNum.focus();
+          } else {
+            inpColonia.focus();
+          }
+          return;
+        }
+
+        const telefono = botonWa.dataset.telefono;
+        let total = 0;
+        let lineas = ["Hola, quiero hacer mi pedido en *Tacos Pechochos*:", ""];
+
+        carrito.forEach(function (item) {
+          total += item.subtotal;
+          lineas.push("• *" + item.cantidad + "x " + item.nombreTaco + "* — $" + item.subtotal);
+          lineas.push("  - Queso: " + item.resumenQueso);
+          lineas.push("  - Complementos: " + item.complementos);
+        });
+
+        lineas.push("");
+        lineas.push("*Datos de entrega:*");
+        if (calleNum) {
+          lineas.push("• Calle y número: " + calleNum);
+        }
+        if (colonia) {
+          lineas.push("• Colonia: " + colonia);
+        }
+        if (referencias) {
+          lineas.push("• Referencias: " + referencias);
+        }
+        if (ubicacionActual) {
+          lineas.push("• Ubicación en mapa: " + ubicacionActual.link);
+        }
+
+        lineas.push("");
+        lineas.push("*Total: $" + total + "*");
+
+        const urlWhatsApp = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(lineas.join("\n"));
+        window.open(urlWhatsApp, "_blank");
+      });
+    });
+  </script>
+</body>
+</html>
