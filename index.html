@@ -398,6 +398,44 @@
     .privado-gate-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .privado-gate-form input { width: 150px; padding: 8px 10px; }
 
+    .buscador-reparto {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .buscador-fila {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .buscador-fila input { flex: 1 1 220px; }
+
+    .resultado-pedido-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      font-size: 0.92rem;
+    }
+
+    .resultado-pedido-box a {
+      color: var(--verde);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .lista-items-reparto {
+      margin: 8px 0 0 18px;
+      color: var(--texto-suave);
+      font-size: 0.86rem;
+    }
+
     .oculto { display: none !important; }
   </style>
 </head>
@@ -619,7 +657,7 @@
             <div class="campo" style="margin-bottom: 0;"><label class="etiqueta" for="inp-colonia">Colonia *</label><input type="text" id="inp-colonia" placeholder="Ej. Colonia Centro"></div>
           </div>
           <div class="campo" style="margin-top: 10px; margin-bottom: 0;"><label class="etiqueta" for="inp-referencias">Referencias / fachada (opcional)</label><textarea id="inp-referencias" placeholder="Ej. Portón negro, casa de dos pisos, entre calles..."></textarea></div>
-          <div class="campo" style="margin-top: 10px; margin-bottom: 0;"><label class="etiqueta" for="inp-tel-cliente">Teléfono del cliente (WhatsApp, opcional)</label><input type="tel" id="inp-tel-cliente" placeholder="Ej. 5512345678"></div>
+          <div class="campo" style="margin-top: 10px; margin-bottom: 0;"><label class="etiqueta" for="inp-tel-cliente">Teléfono del cliente (WhatsApp)</label><input type="tel" id="inp-tel-cliente" placeholder="Ej. 5512345678"></div>
           <div id="estado-gps" class="estado-gps">Puedes escribir tu dirección y/o pulsar "Obtener mi ubicación actual" para mandar el pin de Google Maps.</div>
         </div>
 
@@ -646,6 +684,18 @@
               <button type="button" id="btn-bloquear-reparto" class="btn-neon btn-quitar">🔒 Ocultar</button>
             </div>
           </div>
+
+          <div class="buscador-reparto">
+            <label class="etiqueta" for="inp-buscar-pedido">🔎 Consultar ubicación y total por teléfono del cliente (Firebase)</label>
+            <div class="buscador-fila">
+              <input type="tel" id="inp-buscar-pedido" placeholder="Ej. 5512345678">
+              <button type="button" id="btn-buscar-pedido" class="btn-neon btn-ubicacion">Consultar pedido</button>
+            </div>
+            <div id="resultado-busqueda-pedido" class="resultado-pedido-box">
+              Ingresa el teléfono del cliente para ver la ubicación enviada a WhatsApp y el total a pagar.
+            </div>
+          </div>
+
           <div id="estado-gps-reparto" class="estado-gps" style="margin-top: 0; margin-bottom: 10px;">Pulsa "Mi ubicación actual" para adjuntar tu pin de Google Maps al avisar al cliente.</div>
           <label class="check-item" style="margin-bottom: 10px;">
             <input type="checkbox" id="chk-incluir-gps-reparto" checked>
@@ -674,7 +724,10 @@
   <script>
     const PIN_REPARTIDOR = "1615"; // Cámbialo antes de publicar en internet
     const STORAGE_KEY_REPARTO = "tacos_pechochos_reparto_ok";
+    const STORAGE_KEY_PEDIDOS = "tacos_pechochos_pedidos_v1";
     const CUENTA_TRANSFERENCIA = "4027660022755930";
+    const TELEFONOS_DESTINO_VALIDOS = new Set(["525614292479", "525636125710"]);
+    const FIREBASE_DB_URL = "https://tacos-pechochos-default-rtdb.firebaseio.com";
 
     const carrito = [];
     let ubicacionActual = null;
@@ -701,6 +754,9 @@
     const inpPinReparto = document.getElementById("inp-pin-reparto");
     const btnDesbloquearReparto = document.getElementById("btn-desbloquear-reparto");
     const btnBloquearReparto = document.getElementById("btn-bloquear-reparto");
+    const inpBuscarPedido = document.getElementById("inp-buscar-pedido");
+    const btnBuscarPedido = document.getElementById("btn-buscar-pedido");
+    const resultadoBusquedaPedido = document.getElementById("resultado-busqueda-pedido");
 
     btnCopiarCuenta.addEventListener("click", async () => {
       try {
@@ -844,6 +900,128 @@
       return digits.length === 10 ? "52" + digits : digits;
     }
 
+    function claveTelefono10Digitos(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function firebaseConfigurada() {
+      return Boolean(FIREBASE_DB_URL) && !FIREBASE_DB_URL.includes("TU-PROYECTO");
+    }
+
+    function leerPedidosGuardados() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY_PEDIDOS) || "{}");
+        return data && typeof data === "object" ? data : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function guardarPedidoEnHistorial(registro) {
+      const claveTel = registro.telefonoCliente;
+      if (!claveTel) return;
+      const pedidos = leerPedidosGuardados();
+      if (!Array.isArray(pedidos[claveTel])) pedidos[claveTel] = [];
+      pedidos[claveTel].unshift(registro);
+      localStorage.setItem(STORAGE_KEY_PEDIDOS, JSON.stringify(pedidos));
+    }
+
+    async function guardarPedidoEnFirebase(registro) {
+      guardarPedidoEnHistorial(registro);
+      if (!firebaseConfigurada()) return false;
+      const url = `${FIREBASE_DB_URL}/pedidos/${encodeURIComponent(registro.telefonoCliente)}.json`;
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(registro)
+        });
+        return resp.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function escaparTexto(texto) {
+      const div = document.createElement("div");
+      div.textContent = texto || "";
+      return div.innerHTML;
+    }
+
+    function pintarResultadoPedido(ultimo, origenTexto) {
+      const direccionTexto = [ultimo.calleNum, ultimo.colonia].filter(Boolean).join(", ") || "No especificada";
+      const mapsHtml = ultimo.ubicacionLink
+        ? `<a href="${escaparTexto(ultimo.ubicacionLink)}" target="_blank" rel="noopener noreferrer">📍 Abrir ubicación en Google Maps</a>`
+        : "Sin pin GPS guardado";
+
+      const itemsHtml = Array.isArray(ultimo.items) && ultimo.items.length > 0
+        ? `<ul class="lista-items-reparto">${ultimo.items.map(it => {
+            const combo = it.combinacion ? ` (${escaparTexto(it.combinacion)})` : "";
+            return `<li>${escaparTexto(String(it.cantidad))}x ${escaparTexto(it.nombreTaco)}${combo} — $${escaparTexto(String(it.subtotal))} · ${escaparTexto(it.resumenQueso)} · ${escaparTexto(it.complementos)}</li>`;
+          }).join("")}</ul>`
+        : "";
+
+      inpTelReparto.value = ultimo.telefonoCliente;
+      actualizarEnlaceLlamada();
+
+      resultadoBusquedaPedido.innerHTML = `
+        <div><strong>💵 Total a pagar:</strong> $${escaparTexto(String(ultimo.total))} MXN</div>
+        <div><strong>🏠 Dirección:</strong> ${escaparTexto(direccionTexto)}</div>
+        <div><strong>📝 Referencias:</strong> ${escaparTexto(ultimo.referencias || "Ninguna")}</div>
+        <div><strong>📲 Enviado a WhatsApp:</strong> ${escaparTexto(ultimo.enviadoA)}</div>
+        <div><strong>🗺️ Ubicación:</strong> ${mapsHtml}</div>
+        ${itemsHtml}
+        <div style="font-size:0.78rem; color:var(--texto-suave); margin-top:6px;">Registrado: ${escaparTexto(ultimo.fecha)} · ${escaparTexto(origenTexto)}</div>
+      `;
+    }
+
+    async function buscarPedidoEnFirebase(rawTel) {
+      const claveTel = claveTelefono10Digitos(rawTel);
+      if (!claveTel) {
+        resultadoBusquedaPedido.innerHTML = '<span style="color:#ff7b86;">Escribe el teléfono del cliente para consultar.</span>';
+        return;
+      }
+
+      resultadoBusquedaPedido.textContent = "Consultando pedido en Firebase...";
+
+      if (firebaseConfigurada()) {
+        const url = `${FIREBASE_DB_URL}/pedidos/${encodeURIComponent(claveTel)}.json?orderBy="timestamp"&limitToLast=1`;
+        try {
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && typeof data === "object") {
+              const registros = Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+              if (registros.length > 0) {
+                pintarResultadoPedido(registros[0], "Firebase Realtime Database");
+                return;
+              }
+            }
+          }
+        } catch {
+          // Si falla la red, revisamos respaldo local más abajo
+        }
+      }
+
+      const listaLocal = leerPedidosGuardados()[claveTel];
+      if (Array.isArray(listaLocal) && listaLocal.length > 0) {
+        pintarResultadoPedido(listaLocal[0], "Respaldo local (sin conexión a Firebase)");
+        return;
+      }
+
+      resultadoBusquedaPedido.innerHTML = `<span style="color:#ff7b86;">No se encontró ningún pedido para el teléfono ${escaparTexto(claveTel)}.</span>`;
+    }
+
+    btnBuscarPedido.addEventListener("click", () => buscarPedidoEnFirebase(inpBuscarPedido.value));
+    inpBuscarPedido.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        buscarPedidoEnFirebase(inpBuscarPedido.value);
+      }
+    });
+
     function actualizarEnlaceLlamada() {
       const digits = (inpTelReparto.value || inpTelCliente.value || "").replace(/\D/g, "");
       btnLlamarCliente.href = digits ? "tel:" + digits : "#";
@@ -919,13 +1097,17 @@
 
     document.querySelectorAll(".btn-wa").forEach(botonWa => {
       if (botonWa.id === "btn-wa-cliente") return;
-      botonWa.addEventListener("click", () => {
+      botonWa.addEventListener("click", async () => {
         if (carrito.length === 0) return alert("Primero agrega al menos un taco a tu pedido.");
         const calleNum = inpCalleNum.value.trim();
         const colonia = inpColonia.value.trim();
         const referencias = inpReferencias.value.trim();
         const telCliente = inpTelCliente.value.trim();
         if (!ubicacionActual && (!calleNum || !colonia)) return alert("Escribe tu calle, número y colonia, o pulsa 'Obtener mi ubicación actual'.");
+
+        const telefonoDestino = TELEFONOS_DESTINO_VALIDOS.has(botonWa.dataset.telefono)
+          ? botonWa.dataset.telefono
+          : "525614292479";
 
         let total = 0;
         const lineas = ["Hola, quiero hacer mi pedido en *Tacos Pechochos*:", ""];
@@ -942,10 +1124,34 @@
         if (referencias) lineas.push("• Referencias: " + referencias);
         if (telCliente) lineas.push("• Teléfono del cliente: " + telCliente);
         if (ubicacionActual) lineas.push("• Ubicación en mapa: " + ubicacionActual.link);
-        lineas.push("*Total*: $" + total );
-        
+        lineas.push("*Total*: $" + total);
 
-        window.open("https://wa.me/" + botonWa.dataset.telefono + "?text=" + encodeURIComponent(lineas.join("\n")), "_blank");
+        const claveTel = claveTelefono10Digitos(telCliente);
+        const urlWa = "https://wa.me/" + telefonoDestino + "?text=" + encodeURIComponent(lineas.join("\n"));
+
+        const ventanaWa = window.open(urlWa, "_blank");
+
+        if (claveTel) {
+          const registro = {
+            telefonoCliente: claveTel,
+            enviadoA: telefonoDestino,
+            total: Number(total) || 0,
+            items: carrito.map(it => ({ ...it })),
+            calleNum,
+            colonia,
+            referencias,
+            ubicacionLink: ubicacionActual ? ubicacionActual.link : "",
+            lat: ubicacionActual ? ubicacionActual.lat : "",
+            lng: ubicacionActual ? ubicacionActual.lng : "",
+            fecha: new Date().toLocaleString("es-MX"),
+            timestamp: Date.now()
+          };
+          await guardarPedidoEnFirebase(registro);
+        }
+
+        if (!ventanaWa) {
+          window.location.href = urlWa;
+        }
       });
     });
   </script>
